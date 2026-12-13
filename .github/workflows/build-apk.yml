@@ -1,0 +1,68 @@
+name: Build Watch Sensor Lab APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Restore optional Samsung Health Sensor SDK from private repository
+        env:
+          SAMSUNG_SENSOR_SDK_REPOSITORY: ${{ secrets.SAMSUNG_SENSOR_SDK_REPOSITORY }}
+          SAMSUNG_SENSOR_SDK_TOKEN: ${{ secrets.SAMSUNG_SENSOR_SDK_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -n "${SAMSUNG_SENSOR_SDK_REPOSITORY:-}" && -n "${SAMSUNG_SENSOR_SDK_TOKEN:-}" ]]; then
+            mkdir -p app/libs
+            AUTH_HEADER="$(printf 'x-access-token:%s' "$SAMSUNG_SENSOR_SDK_TOKEN" | base64 -w0)"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+              clone --depth 1 "https://github.com/${SAMSUNG_SENSOR_SDK_REPOSITORY}.git" .sdk-private
+            cp .sdk-private/samsung-health-sensor-api.aar app/libs/samsung-health-sensor-api.aar
+            rm -rf .sdk-private
+            echo "Samsung Health Sensor SDK AAR restored from private repository."
+          else
+            echo "No private Samsung SDK configured; building the standard sensor API edition."
+          fi
+
+      - name: Build, unit test and lint
+        run: >-
+          gradle --no-daemon --stacktrace
+          :app:assembleDebug
+          :app:testDebugUnitTest
+          :app:lintDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WatchSensorLab-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: WatchSensorLab-lint-report
+          path: app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+          retention-days: 14
+
