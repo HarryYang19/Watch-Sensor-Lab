@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "WatchSensorLab"
+rootProject.name = "SensorLab"
 include(":app")

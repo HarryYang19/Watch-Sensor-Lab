@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- AGP's resource merger requires the -v26 qualifier on mipmap-anydpi;
+         the ObsoleteSdkInt hint about merging it is cosmetic only. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore regexp="mipmap-anydpi-v26" />
+    </issue>
+</lint>

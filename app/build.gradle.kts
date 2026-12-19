@@ -5,21 +5,32 @@ plugins {
 }
 
 android {
-    namespace = "com.harryyang19.sensorlab"
-    compileSdk = 35
+    namespace = "com.sensorlab.watch"
+    compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.harryyang19.sensorlab"
+        applicationId = "com.sensorlab.watch"
         minSdk = 30
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        targetSdk = 34
+        versionCode = 4
+        versionName = "1.2.1"
     }
 
-    buildFeatures {
-        compose = true
-        buildConfig = true
+    buildTypes {
+        debug {
+            isMinifyEnabled = false
+        }
+        release {
+            isMinifyEnabled = false
+            // Signed with the debug key so `assembleRelease` also produces an
+            // installable APK for personal use. Replace with your own keystore
+            // for distribution.
+            signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
     }
 
     compileOptions {
@@ -29,32 +40,35 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
-        freeCompilerArgs += listOf("-Xjvm-default=all")
+    }
+
+    buildFeatures {
+        compose = true
     }
 
     packaging {
-        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
     }
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2024.12.01"))
-    implementation("androidx.activity:activity-compose:1.10.0")
-    implementation("androidx.core:core-ktx:1.15.0")
+    implementation(platform("androidx.compose:compose-bom:2024.09.00"))
+
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.activity:activity-compose:1.9.2")
+
+    // Compose for Wear OS — official round-screen components (One UI Watch /
+    // Wear OS design language: ScalingLazyColumn, TimeText, rotary scrolling).
+    implementation("androidx.wear.compose:compose-material:1.4.0")
+    implementation("androidx.wear.compose:compose-foundation:1.4.0")
+    implementation("androidx.wear.compose:compose-navigation:1.4.0")
+
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.foundation:foundation")
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
-
-    // Samsung's Health Sensor SDK is proprietary and is not redistributed here.
-    // Drop samsung-health-sensor-api.aar into app/libs to enable the reflection bridge.
-    val samsungSensorAar = file("libs/samsung-health-sensor-api.aar")
-    if (samsungSensorAar.exists()) {
-        implementation(files(samsungSensorAar))
-    }
-
-    testImplementation("junit:junit:4.13.2")
     debugImplementation("androidx.compose.ui:ui-tooling")
+
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.4")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 }
