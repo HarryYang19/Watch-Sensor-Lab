@@ -1,4 +1,4 @@
-# Sensor Lab 1.2.1 · Galaxy Watch sensor toolkit
+# Sensor Lab 1.2.2 · Galaxy Watch sensor toolkit
 
 A standalone Kotlin + Jetpack Compose for Wear OS app for Galaxy Watch5 Pro and other Wear OS watches. It uses the Android sensors and location APIs actually exposed to third-party applications; unavailable hardware is reported instead of being simulated.
 
@@ -18,7 +18,7 @@ A standalone Kotlin + Jetpack Compose for Wear OS app for Galaxy Watch5 Pro and 
 
 The inventory opens the exact selected sensor by Android sensor ID, including when the watch exposes multiple sensors of the same type. It is also the extension point for other watch models: their publicly exposed sensors appear automatically without requiring a dedicated screen.
 
-## Changes in 1.2.1
+## Changes in 1.2.2
 
 - **Larger, clearer UI:** increased small text, section headings, tool labels and secondary readings; improved vertical spacing and made chart areas taller. The compass cardinal letters now scale in dp rather than raw pixels.
 - **Smoother sensor pipeline:** raw callbacks run on one shared background `HandlerThread`. The app retains bounded histories and sends compact chart snapshots to Compose at no more than four updates per second by default. The 30-minute barometer buffer is also time-bounded, even if a device reports pressure less frequently than requested.
@@ -46,7 +46,7 @@ Samsung documents Watch5-series skin-temperature support on updated Watch5 softw
 
 ## Build with GitHub Actions
 
-The repository includes `.github/workflows/build.yml`. Push to `main` / `master`, open a pull request, or run **Actions → Build SensorLab APKs → Run workflow**. The workflow uses JDK 17 and the checked-in Gradle wrapper to build debug and release APKs, then uploads both as the `SensorLab-1.2.1-APKs` workflow artifact.
+The repository includes `.github/workflows/build.yml`. Push to `main` / `master`, open a pull request, or run **Actions → Build SensorLab APKs → Run workflow**. The workflow uses JDK 17 and the checked-in Gradle wrapper to build debug and release APKs, then uploads both as the `SensorLab-1.2.2-APKs` workflow artifact.
 
 The release build is currently signed with the Android debug signing key for convenient personal installation. Replace this with your own keystore before public distribution.
 

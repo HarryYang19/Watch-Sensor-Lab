@@ -13,7 +13,7 @@ android {
         minSdk = 30
         targetSdk = 34
         versionCode = 4
-        versionName = "1.2.1"
+        versionName = "1.2.2"
     }
 
     buildTypes {
@@ -64,6 +64,10 @@ dependencies {
     implementation("androidx.wear.compose:compose-material:1.4.0")
     implementation("androidx.wear.compose:compose-foundation:1.4.0")
     implementation("androidx.wear.compose:compose-navigation:1.4.0")
+
+    // Material 3 is required by screens importing androidx.compose.material3.*.
+    // The Compose BOM above supplies a compatible version.
+    implementation("androidx.compose.material3:material3")
 
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
